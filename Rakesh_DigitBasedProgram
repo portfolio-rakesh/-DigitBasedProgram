@@ -1,0 +1,72 @@
+#include <stdio.h>
+int high(int num1)
+{
+    int high=0,digit1;
+    while(num1!=0)
+    {
+        digit1=num1%10;
+        if(digit1>high)
+        {
+            high=digit1;
+        }
+        num1=num1/10;
+    }
+    return high;
+}
+int low(int num2)
+{
+    int low=9,digit2;
+    while(num2!=0)
+    {
+        digit2=num2%10;
+        if(digit2<=low)
+        {
+            low=digit2;
+        }
+        num2=num2/10;
+    }
+    return low;
+}
+int counthigh(int p,int q)
+{
+    int digit3,count1=0;
+    while(q!=0)
+    {
+        digit3=q%10;
+        if(digit3==p)
+        {
+            count1++;
+        }
+        q=q/10;
+    }
+    return count1;
+}
+int countlow(int r,int s)
+{
+    int digit4,count2=0;
+    while(s!=0)
+    {
+        digit4=s%10;
+        if(digit4==r)
+        {
+            count2++;
+        }
+        s=s/10;
+    }
+    return count2;
+}
+int main()
+{
+    int num,result1,result2,result3,result4;
+    printf("enter the number\n");
+    scanf("%d",&num);
+    result1=high(num);
+    result2=low(num);
+    result3=counthigh(result1,num);
+    result4=countlow(result2,num);
+    printf("The highest number among the given is %d\n",result1);
+    printf("The lowest number among the given number is %d\n",result2);
+    printf("The highest number count is %d\n",result3);
+    printf("The lowest number count is %d\n",result4);
+    return 0;
+}
